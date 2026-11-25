@@ -1,0 +1,230 @@
+---
+import { Icon } from "astro-icon/components";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/ui/Breadcrumbs.astro";
+import ProductCard from "../../components/ui/ProductCard.astro";
+import { categories } from "../../data/site";
+import { products } from "../../data/products";
+
+const requested = Astro.url.searchParams.get("category");
+const initialCategory = categories.some(
+  (category) => category.slug === requested,
+)
+  ? requested
+  : "all";
+---
+
+<BaseLayout
+  title="Products — SS Engineering Works"
+  description="Browse electrical, mechanical, surgical and rail spare parts manufactured to customer drawings at SS Engineering Works, Howrah."
+>
+  <section class="w-full pt-8 md:pt-12">
+    <div class="container-site">
+      <Breadcrumbs items={[{ label: "Products" }]} />
+
+      <div class="mt-6 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div class="max-w-2xl">
+          <h1 class="font-heading text-headline-xl text-ink">Products</h1>
+          <p class="mt-3 text-body-lg leading-relaxed text-ink-muted">
+            Precision components manufactured to customer specifications and
+            technical drawings.
+          </p>
+        </div>
+        <p
+          id="product-count"
+          class="font-mono text-tech-sm text-ink-muted"
+          aria-live="polite"
+        >
+          {products.length} components
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div
+    class="sticky top-20 z-40 mt-8 w-full border-y border-line bg-surface/85 shadow-resting backdrop-blur-md"
+  >
+    <div
+      class="container-site flex flex-col gap-4 py-4 md:flex-row md:items-center md:justify-between"
+    >
+      <div
+        id="category-filter"
+        class="no-scrollbar filter-fade -mx-5 flex items-center gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:px-0 md:pb-0"
+        role="group"
+        aria-label="Filter products by category"
+      >
+        <button
+          type="button"
+          class="filter-pill"
+          data-filter="all"
+          aria-pressed={initialCategory === "all" ? "true" : "false"}
+        >
+          All
+        </button>
+        {
+          categories.map((category) => (
+            <button
+              type="button"
+              class="filter-pill"
+              data-filter={category.slug}
+              aria-pressed={initialCategory === category.slug ? "true" : "false"}
+            >
+              {category.name}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="relative w-full flex-shrink-0 md:w-80">
+        <label for="product-search" class="sr-only">Search products</label>
+        <Icon
+          name="lucide:search"
+          class="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-outline"
+        />
+        <input
+          id="product-search"
+          type="search"
+          placeholder="Search by name or reference"
+          autocomplete="off"
+          class="h-11 w-full rounded-xl border border-line-strong bg-surface pl-10 pr-4 text-body-sm text-ink placeholder:text-outline focus:border-blue focus:outline-none focus:ring-2 focus:ring-blue/15"
+        />
+      </div>
+    </div>
+  </div>
+
+  <section class="w-full py-10 md:py-14">
+    <div class="container-site">
+      <div
+        id="product-grid"
+        class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      >
+        {
+          products.map((product) => (
+            <ProductCard product={product} />
+          ))
+        }
+      </div>
+
+      <div id="empty-state" class="hidden py-16 text-center">
+        <Icon name="lucide:search" class="mx-auto size-9 text-outline" />
+        <h2 class="mt-4 font-heading text-headline-sm text-ink">
+          No matching components found
+        </h2>
+        <p class="mx-auto mt-2 max-w-md text-body-sm text-ink-muted">
+          We manufacture custom components directly from drawings. Share your
+          specifications for a feasibility review.
+        </p>
+        <button
+          id="reset-filters"
+          type="button"
+          class="mt-5 inline-flex h-10 items-center rounded-xl bg-surface-low px-4 text-body-sm font-medium text-navy transition-colors hover:bg-surface-container"
+        >
+          Clear filters
+        </button>
+      </div>
+
+      <p
+        class="mt-12 border-t border-line pt-8 text-center text-body-md text-ink-muted"
+      >
+        Looking for a component not listed here? We manufacture custom parts
+        directly from technical drawings.
+        <a
+          href="/contact"
+          class="font-medium text-blue-strong transition-colors hover:text-navy"
+        >
+          Talk to us
+        </a>
+        .
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const grid = document.getElementById("product-grid");
+
+  if (grid) {
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>("[data-product]"));
+    const buttons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>("[data-filter]"),
+    );
+    const search = document.getElementById(
+      "product-search",
+    ) as HTMLInputElement | null;
+    const empty = document.getElementById("empty-state");
+    const count = document.getElementById("product-count");
+    const reset = document.getElementById("reset-filters");
+
+    const requested = new URLSearchParams(window.location.search).get(
+      "category",
+    );
+    const hasRequested =
+      requested !== null &&
+      buttons.some((button) => button.dataset.filter === requested);
+
+    let active = hasRequested
+      ? (requested ?? "all")
+      : (buttons.find(
+          (button) => button.getAttribute("aria-pressed") === "true",
+        )?.dataset.filter ?? "all");
+
+    if (hasRequested) {
+      buttons.forEach((button) => {
+        button.setAttribute(
+          "aria-pressed",
+          String(button.dataset.filter === active),
+        );
+      });
+    }
+
+    const apply = () => {
+      const query = (search?.value ?? "").trim().toLowerCase();
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const category = card.dataset.category ?? "";
+        const haystack = card.dataset.search ?? "";
+        const show =
+          (active === "all" || category === active) &&
+          (!query || haystack.includes(query));
+
+        card.classList.toggle("hidden", !show);
+        if (show) visible++;
+      });
+
+      empty?.classList.toggle("hidden", visible !== 0);
+      if (count) {
+        count.textContent = `${visible} component${visible === 1 ? "" : "s"}`;
+      }
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        active = button.dataset.filter ?? "all";
+        buttons.forEach((item) => {
+          item.setAttribute(
+            "aria-pressed",
+            String(item === button ? "true" : "false"),
+          );
+        });
+        apply();
+      });
+    });
+
+    search?.addEventListener("input", apply);
+
+    reset?.addEventListener("click", () => {
+      active = "all";
+      if (search) search.value = "";
+      buttons.forEach((button) => {
+        button.setAttribute(
+          "aria-pressed",
+          String(button.dataset.filter === "all"),
+        );
+      });
+      apply();
+    });
+
+    apply();
+  }
+</script>

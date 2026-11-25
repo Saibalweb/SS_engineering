@@ -1,0 +1,35 @@
+---
+import type { ProductSpec } from "../data/products";
+
+interface Props {
+  specs: ProductSpec[];
+}
+
+const { specs } = Astro.props;
+---
+
+<div class="mt-8 overflow-hidden rounded-xl border border-line bg-surface shadow-resting">
+  <div
+    class="flex items-center justify-between gap-4 border-b border-line bg-surface-low px-5 py-3"
+  >
+    <span class="font-mono text-label uppercase text-ink-muted">
+      Technical specification
+    </span>
+    <span class="font-mono text-tech-sm text-outline">Rev. 01</span>
+  </div>
+
+  <dl class="divide-y divide-line">
+    {
+      specs.map((spec) => (
+        <div class="grid grid-cols-5 items-baseline gap-3 px-5 py-3 transition-colors hover:bg-surface-low/60">
+          <dt class="col-span-2 font-mono text-tech-sm text-ink-muted">
+            {spec.label}
+          </dt>
+          <dd class="col-span-3 text-right text-body-sm text-ink">
+            {spec.value}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</div>

@@ -1,0 +1,94 @@
+---
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-500.css";
+import "@fontsource/inter/latin-600.css";
+import "@fontsource/sora/latin-600.css";
+import "@fontsource/sora/latin-700.css";
+import "@fontsource/jetbrains-mono/latin-500.css";
+import "@fontsource/jetbrains-mono/latin-600.css";
+import "../styles/global.css";
+
+import Seo from "../components/Seo.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import CtaBand from "../components/CtaBand.astro";
+import WhatsAppFloat from "../components/WhatsAppFloat.astro";
+import { site } from "../data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  noindex?: boolean;
+  showCta?: boolean;
+}
+
+const {
+  title,
+  description,
+  image,
+  noindex = false,
+  showCta = true,
+} = Astro.props;
+
+const siteUrl = Astro.site ?? new URL(site.url);
+const businessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: site.name,
+  description: site.description,
+  url: siteUrl.href,
+  image: new URL("/images/og/og.jpg", siteUrl).href,
+  telephone: site.phones.map((phone) => phone.tel),
+  email: site.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.address.line1,
+    addressLocality: "Bargachia",
+    addressRegion: "West Bengal",
+    postalCode: "711404",
+    addressCountry: "IN",
+  },
+  identifier: {
+    "@type": "PropertyValue",
+    name: "GSTIN",
+    value: site.gstin,
+  },
+  areaServed: "India",
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <Seo title={title} description={description} image={image} noindex={noindex} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(businessJsonLd)}
+    />
+    <slot name="head" />
+  </head>
+
+  <body class="min-h-screen bg-page font-body text-body-md text-ink antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2 focus:text-body-sm focus:text-on-primary"
+    >
+      Skip to content
+    </a>
+
+    <SiteHeader />
+
+    <main id="main" class="pt-20">
+      <slot />
+    </main>
+
+    {showCta && <CtaBand />}
+    <SiteFooter />
+    <WhatsAppFloat />
+  </body>
+</html>

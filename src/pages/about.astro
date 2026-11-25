@@ -1,0 +1,131 @@
+---
+import { Icon } from "astro-icon/components";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import { machines, values } from "../data/site";
+---
+
+<BaseLayout
+  title="About — SS Engineering Works"
+  description="A micro precision workshop in Howrah, West Bengal, serving electrical, mechanical, surgical and rail sectors with custom machining built to drawing."
+>
+  <section class="relative overflow-hidden border-b border-line">
+    <div
+      aria-hidden="true"
+      class="blueprint-grid pointer-events-none absolute inset-0 opacity-60"
+    >
+    </div>
+    <div class="container-site relative py-16 sm:py-20 lg:py-24">
+      <p class="eyebrow">About us</p>
+      <h1 class="mt-5 max-w-3xl font-heading text-display text-ink">
+        A micro workshop serving four industries from Howrah
+      </h1>
+      <p class="mt-6 max-w-2xl text-body-lg leading-relaxed text-ink-muted">
+        Dedicated precision turning, milling and fabrication of custom spare
+        parts, crafted directly to technical customer drawings.
+      </p>
+    </div>
+  </section>
+
+  <section class="section bg-canvas">
+    <div class="container-site">
+      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-6">
+          <p class="font-mono text-label uppercase text-ink-muted">
+            Sadatpur facility
+          </p>
+          <h2 class="mt-3 font-heading text-headline-lg text-ink sm:text-headline-xl">
+            Direct blueprint manufacturing with steady, single-shop
+            accountability
+          </h2>
+          <div class="mt-5 space-y-4 text-body-md leading-relaxed text-ink-muted">
+            <p>
+              Operating from our Sadatpur facility in Howrah, SS Engineering
+              Works focuses on small-batch precision machining and custom
+              fabrication. We work directly with engineers and procurement teams
+              across electrical, mechanical, surgical and rail sectors.
+            </p>
+            <p>
+              Every component is machined from the client's blueprints and CAD
+              specifications, with hands-on attention to fit, finish and
+              dimensional accuracy.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div
+            class="overflow-hidden rounded-card border border-line bg-surface shadow-lifted"
+          >
+            <div class="aspect-[4/3] overflow-hidden">
+              <img
+                src="/images/workshop/lathe.jpg"
+                alt="Operator setting up a metal lathe in the SS Engineering Works workshop"
+                width="512"
+                height="279"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.02]"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-site">
+      <SectionHeading
+        title="Machines & setup"
+        description="Core equipment dedicated to component fabrication and finishing."
+      />
+
+      <div class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        {
+          machines.map((machine, index) => (
+            <div
+              class:list={[
+                "flex min-h-40 flex-col justify-between rounded-card border border-line bg-surface p-6 shadow-resting transition-shadow hover:shadow-lifted",
+                index === machines.length - 1 &&
+                  "col-span-2 sm:col-span-1",
+              ]}
+            >
+              <span class="flex size-10 items-center justify-center rounded-xl bg-surface-container text-navy">
+                <Icon name={machine.icon} class="size-5" />
+              </span>
+              <span class="mt-6 font-heading text-headline-sm text-ink">
+                {machine.name}
+              </span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-canvas">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow="Standards"
+        title="Guiding principles"
+        description="The working standards behind every custom run."
+      />
+
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        {
+          values.map((value) => (
+            <div class="rounded-card border border-line bg-surface p-7 shadow-resting md:p-8">
+              <h3 class="font-heading text-headline-md text-ink">
+                {value.title}
+              </h3>
+              <p class="mt-3 text-body-md leading-relaxed text-ink-muted">
+                {value.body}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/ui/Button.astro";
+import WhatsAppIcon from "../components/ui/WhatsAppIcon.astro";
+import { quoteMessage, whatsappLink } from "../data/site";
+---
+
+<BaseLayout
+  title="Page not found — SS Engineering Works"
+  description="The page you are looking for could not be found."
+  noindex
+  showCta={false}
+>
+  <section class="container-site py-20 text-center md:py-28">
+    <p class="font-mono text-label uppercase text-ink-muted">Error 404</p>
+    <h1 class="mx-auto mt-4 max-w-2xl font-heading text-headline-xl text-ink">
+      This page isn't on the drawing
+    </h1>
+    <p class="mx-auto mt-4 max-w-md text-body-md leading-relaxed text-ink-muted">
+      The page may have moved, or the link may be incomplete. Head back to the
+      catalogue or contact the workshop directly.
+    </p>
+
+    <div
+      class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row"
+    >
+      <Button href="/products" variant="secondary">Browse products</Button>
+      <Button href="/" variant="outline">Back to home</Button>
+      <a
+        href={whatsappLink(quoteMessage)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-body-sm font-medium text-ink-muted transition-colors hover:text-ink"
+      >
+        <WhatsAppIcon class="size-4" />
+        Chat on WhatsApp
+      </a>
+    </div>
+  </section>
+</BaseLayout>

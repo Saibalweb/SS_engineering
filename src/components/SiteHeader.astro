@@ -1,0 +1,184 @@
+---
+import { Icon } from "astro-icon/components";
+import Button from "./ui/Button.astro";
+import WhatsAppIcon from "./ui/WhatsAppIcon.astro";
+import { nav, site, whatsappLink, quoteMessage } from "../data/site";
+
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === "/" ? path === "/" : path.startsWith(href);
+---
+
+<header
+  class="fixed inset-x-0 top-0 z-50 border-b border-line bg-page/85 backdrop-blur-xl"
+>
+  <div class="container-site flex h-20 items-center justify-between gap-3">
+    <a
+      href="/"
+      class="flex items-center gap-2.5 rounded-lg focus-visible:outline-none"
+      aria-label="SS Engineering Works — home"
+    >
+      <span
+        class="flex size-10 flex-shrink-0 items-center justify-center rounded-xl bg-navy text-on-primary shadow-sm"
+      >
+        <span class="font-heading text-headline-sm font-bold tracking-tight">
+          SS
+        </span>
+      </span>
+      <span
+        class="font-heading text-body-md font-bold tracking-tight text-ink sm:text-headline-sm"
+      >
+        <span class="whitespace-nowrap sm:hidden">Engineering Works</span>
+        <span class="hidden whitespace-nowrap sm:inline">SS Engineering Works</span>
+      </span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden items-center gap-8 md:flex">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? "page" : undefined}
+            class:list={[
+              "text-body-md transition-colors",
+              isActive(item.href)
+                ? "font-semibold text-blue-strong"
+                : "text-ink-muted hover:text-ink",
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        href={`tel:${site.phones[0].tel}`}
+        class="inline-flex font-mono text-tech-sm text-ink-muted transition-colors hover:text-ink max-lg:hidden"
+      >
+        {site.phones[0].display}
+      </a>
+
+      <Button href="/contact" size="md" class="max-sm:hidden">
+        Get a quote
+      </Button>
+
+      <a
+        href="/contact"
+        aria-label="Get a quote"
+        class="inline-flex size-11 items-center justify-center rounded-xl bg-amber text-ink shadow-sm transition-colors hover:bg-amber-deep sm:hidden"
+      >
+        <Icon name="lucide:file-text" class="size-5" />
+      </a>
+
+      <button
+        id="menu-toggle"
+        type="button"
+        class="inline-flex size-11 items-center justify-center rounded-xl border border-line bg-surface text-ink transition-colors hover:border-outline-soft md:hidden"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <Icon id="menu-icon-open" name="lucide:menu" class="size-5" />
+        <Icon id="menu-icon-close" name="lucide:x" class="hidden size-5" />
+      </button>
+    </div>
+  </div>
+</header>
+
+  <div
+    id="mobile-menu"
+    class="fixed inset-x-0 bottom-0 top-20 z-[45] hidden overflow-y-auto border-t border-line bg-page md:hidden"
+  >
+    <div class="container-site flex min-h-full flex-col py-8">
+      <nav
+        aria-label="Mobile"
+        class="flex flex-col divide-y divide-line border-y border-line"
+      >
+        {
+          nav.map((item) => (
+            <a
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              class:list={[
+                "flex items-center justify-between py-4 font-heading text-headline-md transition-colors",
+                isActive(item.href) ? "text-blue-strong" : "text-ink",
+              ]}
+            >
+              {item.label}
+              <Icon name="lucide:chevron-right" class="size-5 text-outline" />
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="mt-8 space-y-3">
+        <a
+          href={`tel:${site.phones[0].tel}`}
+          class="flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-body-md text-ink shadow-resting"
+        >
+          <Icon name="lucide:phone" class="size-4 text-blue-strong" />
+          {site.phones[0].display}
+        </a>
+        <a
+          href={`mailto:${site.email}`}
+          class="flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-body-md text-ink shadow-resting"
+        >
+          <Icon name="lucide:mail" class="size-4 text-blue-strong" />
+          {site.email}
+        </a>
+      </div>
+
+      <div class="mt-6 grid gap-3">
+        <Button href="/contact" class="w-full">Get a quote</Button>
+        <Button
+          href={whatsappLink(quoteMessage)}
+          variant="outline"
+          external
+          class="w-full"
+        >
+          <WhatsAppIcon class="size-5" />
+          Chat on WhatsApp
+        </Button>
+      </div>
+    </div>
+  </div>
+
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  const openIcon = document.getElementById("menu-icon-open");
+  const closeIcon = document.getElementById("menu-icon-close");
+
+  if (toggle && menu && openIcon && closeIcon) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      menu.classList.toggle("hidden", !open);
+      document.body.classList.toggle("overflow-hidden", open);
+      openIcon.classList.toggle("hidden", open);
+      closeIcon.classList.toggle("hidden", !open);
+      const main = document.getElementById("main");
+      if (main) main.inert = open;
+      if (open) {
+        menu.querySelector("a")?.focus();
+      } else {
+        toggle.focus();
+      }
+    };
+
+    toggle.addEventListener("click", () => {
+      setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setOpen(false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setOpen(false);
+    });
+  }
+</script>
