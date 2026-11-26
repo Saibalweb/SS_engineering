@@ -18,28 +18,22 @@ import { featuredProducts } from "../data/products";
     <div
       aria-hidden="true"
       class="blueprint-grid pointer-events-none absolute inset-0 opacity-70"
-    >
-    </div>
+    ></div>
     <div
       aria-hidden="true"
       class="pointer-events-none absolute -top-40 left-1/4 size-[30rem] rounded-full bg-surface-container/60 blur-3xl"
-    >
-    </div>
+    ></div>
 
-    <div
-      class="container-site relative grid gap-12 py-16 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-16 lg:py-28"
-    >
+    <div class="container-site relative grid gap-12 py-16 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-16 lg:py-28">
       <div class="lg:col-span-8">
-        <p class="eyebrow">
-          Precision parts manufacturer · Howrah, West Bengal
-        </p>
+        <p class="eyebrow">Precision parts manufacturer · Howrah, West Bengal</p>
         <h1 class="mt-5 font-heading text-display text-ink">
           Precision components for electrical, mechanical, surgical &amp; rail
           applications
         </h1>
         <p class="mt-6 max-w-xl text-body-lg leading-relaxed text-ink-muted">
-          Small-batch precision machining and custom fabrication crafted
-          directly in our Howrah workshop.
+          Small-batch precision machining and custom fabrication crafted directly in our
+          Howrah workshop.
         </p>
 
         <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -47,12 +41,7 @@ import { featuredProducts } from "../data/products";
             Explore catalogue
             <Icon name="lucide:arrow-right" class="size-4" />
           </Button>
-          <Button
-            href={whatsappLink(quoteMessage)}
-            variant="outline"
-            size="lg"
-            external
-          >
+          <Button href={whatsappLink(quoteMessage)} variant="outline" size="lg" external>
             <WhatsAppIcon class="size-5" />
             Chat on WhatsApp
           </Button>
@@ -60,9 +49,7 @@ import { featuredProducts } from "../data/products";
       </div>
 
       <div class="w-full lg:col-span-4 lg:justify-self-end">
-        <div
-          class="w-full max-w-[420px] rounded-card border border-line bg-surface p-5 shadow-lifted"
-        >
+        <div class="w-full max-w-[420px] rounded-card border border-line bg-surface p-5 shadow-lifted">
           <div class="aspect-[4/3] overflow-hidden rounded-xl bg-surface-low">
             <img
               src="/images/parts/hero-bushing.jpg"
@@ -84,9 +71,7 @@ import { featuredProducts } from "../data/products";
                 Machined to drawing
               </p>
             </div>
-            <span
-              class="flex size-9 items-center justify-center rounded-full border border-line text-ink-muted"
-            >
+            <span class="flex size-9 items-center justify-center rounded-full border border-line text-ink-muted">
               <Icon name="lucide:ruler" class="size-4" />
             </span>
           </div>
@@ -103,20 +88,16 @@ import { featuredProducts } from "../data/products";
       />
 
       <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          categories.map((category) => (
-            <CategoryCard category={category} />
-          ))
-        }
+        {categories.map((category) => (
+          <CategoryCard category={category} />
+        ))}
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container-site">
-      <div
-        class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
-      >
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <SectionHeading
           title="Featured precision parts"
           description="Selected components manufactured to technical drawings and verified specifications."
@@ -134,11 +115,9 @@ import { featuredProducts } from "../data/products";
       </div>
 
       <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          featuredProducts.map((product) => (
-            <ProductCard product={product} />
-          ))
-        }
+        {featuredProducts.map((product) => (
+          <ProductCard product={product} />
+        ))}
       </div>
     </div>
   </section>

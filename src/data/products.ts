@@ -30,11 +30,7 @@ export interface Product {
 
 const parts = "/images/parts";
 
-const standardSpecs = (
-  material: string,
-  size: string,
-  finish: string,
-): ProductSpec[] => [
+const standardSpecs = (material: string, size: string, finish: string): ProductSpec[] => [
   { label: "Material", value: material },
   { label: "Size / thread", value: size },
   { label: "Tolerance", value: "As per customer drawing" },
@@ -168,8 +164,7 @@ export const products: Product[] = [
     name: "Switchgear Contact Terminal",
     category: "electrical",
     ref: "REF-ELE-104",
-    shortDesc:
-      "Precision machined copper-brass contact lug for distribution panels.",
+    shortDesc: "Precision machined copper-brass contact lug for distribution panels.",
     description:
       "A machined contact terminal for panel boards and distribution equipment, produced with clean through-holes and accurately faced contact surfaces.",
     image: images.switchgearAlt,
@@ -179,11 +174,7 @@ export const products: Product[] = [
       "As per customer drawing",
       "Natural or plated finish",
     ),
-    applications: [
-      "Distribution boards",
-      "Control panels",
-      "Busbar connection points",
-    ],
+    applications: ["Distribution boards", "Control panels", "Busbar connection points"],
     materials: ["Copper-brass alloy"],
     moq: "Micro-batch and sample runs accepted",
     leadTime: "Confirmed after drawing review",
@@ -195,8 +186,7 @@ export const products: Product[] = [
     name: "Copper Terminal Lug",
     category: "electrical",
     ref: "REF-ELE-107",
-    shortDesc:
-      "Machined copper lug for secure cable and busbar terminations.",
+    shortDesc: "Machined copper lug for secure cable and busbar terminations.",
     description:
       "A machined copper lug produced to drawing with clean bore and contact faces for reliable electrical joints in panels and distribution equipment.",
     image: images.switchgearLug,
@@ -218,8 +208,7 @@ export const products: Product[] = [
     name: "Earthing Clamp",
     category: "electrical",
     ref: "REF-ELE-112",
-    shortDesc:
-      "Machined clamp component for earthing and bonding connections.",
+    shortDesc: "Machined clamp component for earthing and bonding connections.",
     description:
       "A compact earthing clamp component machined to drawing, with clean mating faces and a precise bore for dependable bonding connections.",
     image: images.brassEnd,
@@ -241,8 +230,7 @@ export const products: Product[] = [
     name: "DIN Rail Bracket",
     category: "electrical",
     ref: "REF-ELE-118",
-    shortDesc:
-      "Precision bracket for mounting components inside control panels.",
+    shortDesc: "Precision bracket for mounting components inside control panels.",
     description:
       "A formed and machined bracket for DIN rail mounting, produced to drawing with accurate holes and clean edges for panel assembly.",
     image: images.switchgear,
@@ -268,8 +256,7 @@ export const products: Product[] = [
     name: "CNC Turned Shaft",
     category: "mechanical",
     ref: "REF-MEC-201",
-    shortDesc:
-      "Precision turned shaft for mechanical drive and transmission assemblies.",
+    shortDesc: "Precision turned shaft for mechanical drive and transmission assemblies.",
     description:
       "A turned shaft with stepped diameters and machined grooves, produced to drawing for drive and transmission assemblies in general machinery.",
     image: images.splineMobile,
@@ -295,8 +282,7 @@ export const products: Product[] = [
     name: "Flanged Sleeve Bushing",
     category: "mechanical",
     ref: "REF-MEC-205",
-    shortDesc:
-      "Smooth-bore alloy bushing turned to close workshop tolerances.",
+    shortDesc: "Smooth-bore alloy bushing turned to close workshop tolerances.",
     description:
       "A flanged sleeve bushing with a finely turned bore and flat locating face, manufactured to drawing for rotating and sliding applications.",
     image: images.flangedBushing,
@@ -306,11 +292,7 @@ export const products: Product[] = [
       "Bore and flange to drawing",
       "As machined, oil grooves optional",
     ),
-    applications: [
-      "Rotating shafts",
-      "Sliding bearings",
-      "Wear parts for machinery",
-    ],
+    applications: ["Rotating shafts", "Sliding bearings", "Wear parts for machinery"],
     materials: ["Phosphor bronze", "Brass", "Bearing alloy"],
     moq: "Micro-batch and sample runs accepted",
     leadTime: "Confirmed after drawing review",
@@ -322,8 +304,7 @@ export const products: Product[] = [
     name: "Hardened Spline Shaft",
     category: "mechanical",
     ref: "REF-MEC-209",
-    shortDesc:
-      "Turned and grooved shaft with splines for mechanical drive applications.",
+    shortDesc: "Turned and grooved shaft with splines for mechanical drive applications.",
     description:
       "A splined shaft machined to drawing, with precise groove spacing and clean chamfers for reliable engagement in drive assemblies.",
     image: images.spline,
@@ -333,11 +314,7 @@ export const products: Product[] = [
       "Spline profile and length to drawing",
       "As machined or protective finish",
     ),
-    applications: [
-      "Drive couplings",
-      "Gearbox assemblies",
-      "Power transmission",
-    ],
+    applications: ["Drive couplings", "Gearbox assemblies", "Power transmission"],
     materials: ["Hardened alloy steel"],
     moq: "Micro-batch and sample runs accepted",
     leadTime: "Confirmed after drawing review",
@@ -349,8 +326,7 @@ export const products: Product[] = [
     name: "Machined Bushes",
     category: "mechanical",
     ref: "REF-MEC-214",
-    shortDesc:
-      "Custom bushes turned for alignment, spacing and wear resistance.",
+    shortDesc: "Custom bushes turned for alignment, spacing and wear resistance.",
     description:
       "Bushes machined to drawing in bronze, brass or steel, with controlled bores and faces for accurate fit in machine assemblies.",
     image: images.bushingAlt,
@@ -372,8 +348,7 @@ export const products: Product[] = [
     name: "Custom Fasteners",
     category: "mechanical",
     ref: "REF-MEC-220",
-    shortDesc:
-      "Turned fasteners and special pins made to customer drawings.",
+    shortDesc: "Turned fasteners and special pins made to customer drawings.",
     description:
       "Special fasteners, pins and threaded parts turned to drawing, including non-standard heads, shoulders and thread lengths.",
     image: images.brassThread,
@@ -383,11 +358,7 @@ export const products: Product[] = [
       "Thread and length to drawing",
       "Natural, zinc plated or tinned",
     ),
-    applications: [
-      "Special machine assemblies",
-      "Fixtures and jigs",
-      "Equipment repair",
-    ],
+    applications: ["Special machine assemblies", "Fixtures and jigs", "Equipment repair"],
     materials: ["Brass", "Mild steel", "Stainless steel"],
     moq: "Micro-batch and sample runs accepted",
     leadTime: "Confirmed after drawing review",
@@ -399,8 +370,7 @@ export const products: Product[] = [
     name: "Surgical Cannula Adapter",
     category: "surgical",
     ref: "REF-SUR-301",
-    shortDesc:
-      "Stainless steel fitting machined with smooth bores for medical devices.",
+    shortDesc: "Stainless steel fitting machined with smooth bores for medical devices.",
     description:
       "A stainless cannula adapter turned with a smooth internal bore and clean external profile for medical device assemblies.",
     image: images.cannulaHome,
@@ -426,8 +396,7 @@ export const products: Product[] = [
     name: "Trocar Cannula Fitting",
     category: "surgical",
     ref: "REF-SUR-304",
-    shortDesc:
-      "High-finish stainless tube fitting with burr-free edges.",
+    shortDesc: "High-finish stainless tube fitting with burr-free edges.",
     description:
       "A stainless tube fitting machined with a bevel edge and deburred bore, intended for trocar and cannula assemblies.",
     image: images.trocar,
@@ -437,11 +406,7 @@ export const products: Product[] = [
       "Tube size and bevel to drawing",
       "Clean machined or polished",
     ),
-    applications: [
-      "Trocar assemblies",
-      "Cannula systems",
-      "Instrument tube fittings",
-    ],
+    applications: ["Trocar assemblies", "Cannula systems", "Instrument tube fittings"],
     materials: ["Stainless steel 304 / 316"],
     moq: "Micro-batch and sample runs accepted",
     leadTime: "Confirmed after drawing review",
@@ -453,8 +418,7 @@ export const products: Product[] = [
     name: "SS Instrument Handle",
     category: "surgical",
     ref: "REF-SUR-308",
-    shortDesc:
-      "Turned stainless handle component for surgical instruments.",
+    shortDesc: "Turned stainless handle component for surgical instruments.",
     description:
       "A stainless instrument handle machined to drawing with a comfortable profile and clean ends for assembly into surgical tools.",
     image: images.cannula,
@@ -480,22 +444,13 @@ export const products: Product[] = [
     name: "Surgical Clamp",
     category: "surgical",
     ref: "REF-SUR-312",
-    shortDesc:
-      "Precision machined clamp component for surgical assemblies.",
+    shortDesc: "Precision machined clamp component for surgical assemblies.",
     description:
       "A machined clamp component produced to drawing with accurate jaws and clean pivot geometry for surgical instrument assemblies.",
     image: images.trocar,
     gallery: [images.trocar, images.cannula, images.cannulaHome],
-    specs: standardSpecs(
-      "Stainless steel",
-      "As per drawing",
-      "Satin or polished",
-    ),
-    applications: [
-      "Surgical clamps",
-      "Instrument sub-assemblies",
-      "Medical fixtures",
-    ],
+    specs: standardSpecs("Stainless steel", "As per drawing", "Satin or polished"),
+    applications: ["Surgical clamps", "Instrument sub-assemblies", "Medical fixtures"],
     materials: ["Stainless steel 304 / 316"],
     moq: "Micro-batch and sample runs accepted",
     leadTime: "Confirmed after drawing review",
@@ -507,8 +462,7 @@ export const products: Product[] = [
     name: "Instrument Tray Component",
     category: "surgical",
     ref: "REF-SUR-318",
-    shortDesc:
-      "Fabricated stainless component for instrument tray assemblies.",
+    shortDesc: "Fabricated stainless component for instrument tray assemblies.",
     description:
       "A stainless tray component cut and formed to drawing, with clean edges and accurate mounting points for instrument storage assemblies.",
     image: images.cannulaHome,
@@ -545,11 +499,7 @@ export const products: Product[] = [
       "Bore, flange and length to drawing",
       "As machined, grooves optional",
     ),
-    applications: [
-      "Rail carriage bogies",
-      "Rolling stock bearings",
-      "Wear components",
-    ],
+    applications: ["Rail carriage bogies", "Rolling stock bearings", "Wear components"],
     materials: ["Phosphor bronze"],
     moq: "Micro-batch and sample runs accepted",
     leadTime: "Confirmed after drawing review",
@@ -561,8 +511,7 @@ export const products: Product[] = [
     name: "Brake Beam Pivot Pin",
     category: "rail",
     ref: "REF-RAI-403",
-    shortDesc:
-      "Heavy-duty turned steel pin manufactured for carriage brake linkages.",
+    shortDesc: "Heavy-duty turned steel pin manufactured for carriage brake linkages.",
     description:
       "A stepped pivot pin turned from steel to drawing, with a cotter hole and clean bearing surfaces for rail carriage brake linkages.",
     image: images.brakePin,
@@ -588,8 +537,7 @@ export const products: Product[] = [
     name: "Rail Clip",
     category: "rail",
     ref: "REF-RAI-407",
-    shortDesc:
-      "Formed and machined clip for rail fastening assemblies.",
+    shortDesc: "Formed and machined clip for rail fastening assemblies.",
     description:
       "A rail clip produced to drawing from spring or mild steel, formed and finished for track fastening assemblies.",
     image: images.spline,
@@ -615,8 +563,7 @@ export const products: Product[] = [
     name: "Fish Plate Liner",
     category: "rail",
     ref: "REF-RAI-411",
-    shortDesc:
-      "Machined liner for rail joint and fish plate assemblies.",
+    shortDesc: "Machined liner for rail joint and fish plate assemblies.",
     description:
       "A liner component machined or cut to drawing for rail joint assemblies, with accurate thickness and clean contact faces.",
     image: images.bronzeHome,
@@ -626,11 +573,7 @@ export const products: Product[] = [
       "Thickness and profile to drawing",
       "As machined or treated",
     ),
-    applications: [
-      "Rail joint assemblies",
-      "Fish plate fitting",
-      "Track alignment",
-    ],
+    applications: ["Rail joint assemblies", "Fish plate fitting", "Track alignment"],
     materials: ["Steel", "Bronze"],
     moq: "Micro-batch and sample runs accepted",
     leadTime: "Confirmed after drawing review",
@@ -642,8 +585,7 @@ export const products: Product[] = [
     name: "Tie Bar",
     category: "rail",
     ref: "REF-RAI-415",
-    shortDesc:
-      "Precision turned and threaded bar for rail assemblies.",
+    shortDesc: "Precision turned and threaded bar for rail assemblies.",
     description:
       "A tie bar turned and threaded to drawing, with clean ends and straightness controlled for rail and carriage assembly use.",
     image: images.splineAlt,

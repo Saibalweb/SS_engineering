@@ -18,16 +18,14 @@ import { quoteMessage, site, whatsappLink } from "../data/site";
         Direct communication with our Howrah workshop
       </h1>
       <p class="mt-4 max-w-2xl text-body-lg leading-relaxed text-ink-muted">
-        Reach our machining desk directly for technical drawing reviews and
-        component inquiries.
+        Reach our machining desk directly for technical drawing reviews and component
+        inquiries.
       </p>
     </header>
 
     <div class="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-16">
       <section class="lg:col-span-6">
-        <h2 class="font-heading text-headline-lg text-ink">
-          Visit the workshop
-        </h2>
+        <h2 class="font-heading text-headline-lg text-ink">Visit the workshop</h2>
         <p class="mt-3 max-w-md text-body-md leading-relaxed text-ink-muted">
           {site.address.line1}, {site.address.line2}
         </p>
@@ -35,25 +33,21 @@ import { quoteMessage, site, whatsappLink } from "../data/site";
         <dl class="mt-8 space-y-6">
           <div>
             <dt class="font-mono text-label uppercase text-ink-muted">GSTIN</dt>
-            <dd class="mt-1 select-all font-mono text-tech-lg text-ink">
-              {site.gstin}
-            </dd>
+            <dd class="mt-1 select-all font-mono text-tech-lg text-ink">{site.gstin}</dd>
           </div>
 
           <div>
-            <dt class="font-mono text-label uppercase text-ink-muted">
-              Direct lines
-            </dt>
-            <dd
-              class="mt-1 flex flex-wrap items-center gap-x-2 font-mono text-tech-lg text-ink"
-            >
+            <dt class="font-mono text-label uppercase text-ink-muted">Direct lines</dt>
+            <dd class="mt-1 flex flex-wrap items-center gap-x-2 font-mono text-tech-lg text-ink">
               <a
                 href={`tel:${site.phones[0].tel}`}
                 class="transition-colors hover:text-blue-strong"
               >
                 {site.phones[0].display}
               </a>
-              <span aria-hidden="true" class="text-outline-soft">·</span>
+              <span aria-hidden="true" class="text-outline-soft">
+                ·
+              </span>
               <a
                 href={`tel:${site.phones[1].tel}`}
                 class="transition-colors hover:text-blue-strong"
@@ -64,9 +58,7 @@ import { quoteMessage, site, whatsappLink } from "../data/site";
           </div>
 
           <div>
-            <dt class="font-mono text-label uppercase text-ink-muted">
-              Direct email
-            </dt>
+            <dt class="font-mono text-label uppercase text-ink-muted">Direct email</dt>
             <dd class="mt-1">
               <a
                 href={`mailto:${site.email}`}
@@ -78,9 +70,7 @@ import { quoteMessage, site, whatsappLink } from "../data/site";
           </div>
 
           <div>
-            <dt class="font-mono text-label uppercase text-ink-muted">
-              Operating hours
-            </dt>
+            <dt class="font-mono text-label uppercase text-ink-muted">Operating hours</dt>
             <dd class="mt-1 text-body-md text-ink">{site.hours}</dd>
           </div>
         </dl>
@@ -103,9 +93,7 @@ import { quoteMessage, site, whatsappLink } from "../data/site";
               class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <div class="absolute inset-0 bg-navy/15"></div>
-            <div
-              class="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-xl bg-surface/95 px-4 py-3 shadow-resting backdrop-blur"
-            >
+            <div class="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-xl bg-surface/95 px-4 py-3 shadow-resting backdrop-blur">
               <span class="flex items-center gap-2">
                 <Icon name="lucide:map-pin" class="size-4 text-blue-strong" />
                 <span class="font-heading text-body-sm font-semibold text-ink">
@@ -122,13 +110,9 @@ import { quoteMessage, site, whatsappLink } from "../data/site";
       </section>
 
       <section class="lg:col-span-6">
-        <div
-          class="rounded-card border border-line bg-surface p-6 shadow-lifted sm:p-8 lg:p-10"
-        >
+        <div class="rounded-card border border-line bg-surface p-6 shadow-lifted sm:p-8 lg:p-10">
           <div class="flex items-center gap-3">
-            <span
-              class="flex size-10 items-center justify-center rounded-xl bg-surface-container text-blue-strong"
-            >
+            <span class="flex size-10 items-center justify-center rounded-xl bg-surface-container text-blue-strong">
               <Icon name="lucide:send" class="size-5" />
             </span>
             <span class="font-mono text-label uppercase text-ink-muted">
@@ -141,13 +125,10 @@ import { quoteMessage, site, whatsappLink } from "../data/site";
           </h2>
 
           <div class="mt-3 space-y-3 text-body-md leading-relaxed text-ink-muted">
+            <p>Share your 2D PDF or STEP 3D CAD files directly with our workshop desk.</p>
             <p>
-              Share your 2D PDF or STEP 3D CAD files directly with our workshop
-              desk.
-            </p>
-            <p>
-              We review the specifications and respond with clear feasibility
-              and a direct quotation.
+              We review the specifications and respond with clear feasibility and a direct
+              quotation.
             </p>
           </div>
 
@@ -171,9 +152,7 @@ import { quoteMessage, site, whatsappLink } from "../data/site";
             </a>
           </p>
 
-          <p
-            class="mt-6 border-t border-line pt-5 text-center font-mono text-tech-sm text-outline"
-          >
+          <p class="mt-6 border-t border-line pt-5 text-center font-mono text-tech-sm text-outline">
             Accepts PDF · DWG · DXF · STEP
           </p>
         </div>

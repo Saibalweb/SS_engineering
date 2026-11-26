@@ -23,13 +23,7 @@ interface Props {
   showCta?: boolean;
 }
 
-const {
-  title,
-  description,
-  image,
-  noindex = false,
-  showCta = true,
-} = Astro.props;
+const { title, description, image, noindex = false, showCta = true } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL(site.url);
 const businessJsonLd = {
@@ -66,10 +60,7 @@ const businessJsonLd = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <Seo title={title} description={description} image={image} noindex={noindex} />
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify(businessJsonLd)}
-    />
+    <script type="application/ld+json" set:html={JSON.stringify(businessJsonLd)} />
     <slot name="head" />
   </head>
 

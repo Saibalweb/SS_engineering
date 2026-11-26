@@ -57,8 +57,7 @@ export const categories: Category[] = [
     name: "Electrical",
     title: "Electrical Spare Parts",
     icon: "lucide:bolt",
-    blurb:
-      "Precision brass terminals, switchgear components and conductive connectors.",
+    blurb: "Precision brass terminals, switchgear components and conductive connectors.",
     heroLine:
       "Turned and machined components for switchgear, panels and distribution assemblies.",
   },
@@ -67,8 +66,7 @@ export const categories: Category[] = [
     name: "Mechanical",
     title: "Mechanical Spare Parts",
     icon: "lucide:cog",
-    blurb:
-      "Turned shafts, custom pins, bushings and general industrial hardware.",
+    blurb: "Turned shafts, custom pins, bushings and general industrial hardware.",
     heroLine:
       "Shafts, bushings and custom hardware turned to closed workshop tolerances.",
   },
@@ -77,8 +75,7 @@ export const categories: Category[] = [
     name: "Surgical",
     title: "Surgical Spare Parts",
     icon: "lucide:stethoscope",
-    blurb:
-      "Stainless instrument fittings, adapters and precision medical components.",
+    blurb: "Stainless instrument fittings, adapters and precision medical components.",
     heroLine:
       "Stainless fittings and instrument components finished for medical devices.",
   },

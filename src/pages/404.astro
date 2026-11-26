@@ -17,15 +17,17 @@ import { quoteMessage, whatsappLink } from "../data/site";
       This page isn't on the drawing
     </h1>
     <p class="mx-auto mt-4 max-w-md text-body-md leading-relaxed text-ink-muted">
-      The page may have moved, or the link may be incomplete. Head back to the
-      catalogue or contact the workshop directly.
+      The page may have moved, or the link may be incomplete. Head back to the catalogue
+      or contact the workshop directly.
     </p>
 
-    <div
-      class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row"
-    >
-      <Button href="/products" variant="secondary">Browse products</Button>
-      <Button href="/" variant="outline">Back to home</Button>
+    <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <Button href="/products" variant="secondary">
+        Browse products
+      </Button>
+      <Button href="/" variant="outline">
+        Back to home
+      </Button>
       <a
         href={whatsappLink(quoteMessage)}
         target="_blank"

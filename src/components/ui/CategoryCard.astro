@@ -18,22 +18,14 @@ const { category, class: className = "" } = Astro.props;
   ]}
 >
   <div>
-    <span
-      class="flex size-12 items-center justify-center rounded-xl bg-surface-container text-navy transition-colors group-hover:bg-navy group-hover:text-on-primary"
-    >
+    <span class="flex size-12 items-center justify-center rounded-xl bg-surface-container text-navy transition-colors group-hover:bg-navy group-hover:text-on-primary">
       <Icon name={category.icon} class="size-6" />
     </span>
-    <h3 class="mt-6 font-heading text-headline-sm text-ink">
-      {category.title}
-    </h3>
-    <p class="mt-3 text-body-sm leading-relaxed text-ink-muted">
-      {category.blurb}
-    </p>
+    <h3 class="mt-6 font-heading text-headline-sm text-ink">{category.title}</h3>
+    <p class="mt-3 text-body-sm leading-relaxed text-ink-muted">{category.blurb}</p>
   </div>
 
-  <span
-    class="mt-6 inline-flex items-center gap-1 text-body-sm font-semibold text-ink transition-colors group-hover:text-blue-strong"
-  >
+  <span class="mt-6 inline-flex items-center gap-1 text-body-sm font-semibold text-ink transition-colors group-hover:text-blue-strong">
     View parts
     <Icon
       name="lucide:arrow-right"
