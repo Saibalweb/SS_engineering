@@ -3,13 +3,10 @@ import { Icon } from "astro-icon/components";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../components/ui/Breadcrumbs.astro";
 import ProductCard from "../../components/ui/ProductCard.astro";
-import { categories } from "../../data/site";
 import { products } from "../../data/products";
 
-const requested = Astro.url.searchParams.get("category");
-const initialCategory = categories.some((category) => category.slug === requested)
-  ? requested
-  : "all";
+const requested = Astro.url.searchParams.get("filter");
+const initialFilter = requested === "featured" ? "featured" : "all";
 ---
 
 <BaseLayout
@@ -42,29 +39,27 @@ const initialCategory = categories.some((category) => category.slug === requeste
   <div class="sticky top-20 z-40 mt-8 w-full border-y border-line bg-surface/85 shadow-resting backdrop-blur-md">
     <div class="container-site flex flex-col gap-4 py-4 md:flex-row md:items-center md:justify-between">
       <div
-        id="category-filter"
+        id="product-filter"
         class="no-scrollbar filter-fade -mx-5 flex items-center gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:px-0 md:pb-0"
         role="group"
-        aria-label="Filter products by category"
+        aria-label="Filter products"
       >
         <button
           type="button"
           class="filter-pill"
           data-filter="all"
-          aria-pressed={initialCategory === "all" ? "true" : "false"}
+          aria-pressed={initialFilter === "all" ? "true" : "false"}
         >
           All
         </button>
-        {categories.map((category) => (
-          <button
-            type="button"
-            class="filter-pill"
-            data-filter={category.slug}
-            aria-pressed={initialCategory === category.slug ? "true" : "false"}
-          >
-            {category.name}
-          </button>
-        ))}
+        <button
+          type="button"
+          class="filter-pill"
+          data-filter="featured"
+          aria-pressed={initialFilter === "featured" ? "true" : "false"}
+        >
+          Featured
+        </button>
       </div>
 
       <div class="relative w-full flex-shrink-0 md:w-80">
@@ -143,7 +138,7 @@ const initialCategory = categories.some((category) => category.slug === requeste
     const count = document.getElementById("product-count");
     const reset = document.getElementById("reset-filters");
 
-    const requested = new URLSearchParams(window.location.search).get("category");
+    const requested = new URLSearchParams(window.location.search).get("filter");
     const hasRequested =
       requested !== null && buttons.some((button) => button.dataset.filter === requested);
 
@@ -163,11 +158,10 @@ const initialCategory = categories.some((category) => category.slug === requeste
       let visible = 0;
 
       cards.forEach((card) => {
-        const category = card.dataset.category ?? "";
+        const isFeatured = card.dataset.featured === "true";
         const haystack = card.dataset.search ?? "";
         const show =
-          (active === "all" || category === active) &&
-          (!query || haystack.includes(query));
+          (active === "all" || isFeatured) && (!query || haystack.includes(query));
 
         card.classList.toggle("hidden", !show);
         if (show) visible++;

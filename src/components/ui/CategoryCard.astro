@@ -11,7 +11,7 @@ const { category, class: className = "" } = Astro.props;
 ---
 
 <a
-  href={`/products?category=${category.slug}`}
+  href="/products"
   class:list={[
     "group flex flex-col justify-between rounded-card border border-line bg-surface p-6 shadow-resting transition-all duration-300 hover:-translate-y-1 hover:shadow-lifted md:p-8",
     className,
