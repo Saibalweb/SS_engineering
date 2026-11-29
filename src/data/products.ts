@@ -602,6 +602,159 @@ export const products: Product[] = [
     featured: false,
     tags: ["brass insert nut", "insert", "hex nut", "stainless", "pipe fitting"],
   },
+  {
+    slug: "vacuum-parts",
+    name: "Vacuum Parts",
+    ref: "REF-017",
+    shortDesc:
+      "Chrome-plated vacuum brake valve components including hose barbs, adaptors, nuts and pins.",
+    description:
+      "A range of machined and chrome-plated components for vacuum brake valve and hose assemblies, including hose barbs, threaded adaptors, hex lock nuts, a clevis pin, seating washers and grub screws. Supplied to sample or drawing with clean threads, smooth barb profiles and flat sealing faces.",
+    image: img(
+      "vacuum-parts",
+      1,
+      "Assorted chrome-plated vacuum brake hose barbs, adaptors, nuts and pins",
+    ),
+    gallery: [
+      img(
+        "vacuum-parts",
+        1,
+        "Assorted chrome-plated vacuum brake hose barbs, adaptors, nuts and pins",
+      ),
+      img(
+        "vacuum-parts",
+        2,
+        "Vacuum brake valve parts laid out including barbs, washers and a clevis pin",
+      ),
+    ],
+    specs: standardSpecs(
+      "Brass and steel, chrome plated as per sample",
+      "Threads, barbs and bores to sample or drawing",
+      "Chrome plated or natural finish on request",
+    ),
+    applications: [
+      "Vacuum brake valve assemblies",
+      "Railway vacuum hose connections",
+      "Pneumatic and vacuum pipework",
+    ],
+    materials: ["Brass", "Steel"],
+    moq: "Micro-batch and sample runs accepted",
+    leadTime: "Confirmed after drawing review",
+    featured: true,
+    tags: ["vacuum parts", "vacuum brake", "hose barb", "railway", "chrome plated"],
+  },
+  {
+    slug: "aluminium-lamp-holder",
+    name: "Aluminium Lamp Holder",
+    ref: "REF-018",
+    shortDesc:
+      "Machined aluminium lamp holder with a threaded sleeve, flange ring and matching nut.",
+    description:
+      "A machined aluminium lamp holder assembly with a threaded sleeve, flanged body and matching washer and hex nut, used to mount and retain lamp fittings. Produced to sample with clean threads, a smooth bore and a flat seating face.",
+    image: img(
+      "aluminium-lamp-holder",
+      1,
+      "Machined aluminium lamp holder with threaded sleeve, ring and hex nut",
+    ),
+    gallery: [
+      img(
+        "aluminium-lamp-holder",
+        1,
+        "Machined aluminium lamp holder with threaded sleeve, ring and hex nut",
+      ),
+      img(
+        "aluminium-lamp-holder",
+        2,
+        "Aluminium lamp holder assembled with the threaded body and flange ring",
+      ),
+    ],
+    specs: standardSpecs(
+      "Aluminium",
+      "Threads and bore to sample or drawing",
+      "As machined or anodised on request",
+    ),
+    applications: [
+      "Lamp and signal holders",
+      "Lighting fittings",
+      "Equipment mounting points",
+    ],
+    materials: ["Aluminium"],
+    moq: "Micro-batch and sample runs accepted",
+    leadTime: "Confirmed after drawing review",
+    featured: false,
+    tags: ["aluminium lamp holder", "lamp holder", "lighting", "aluminium", "fitting"],
+  },
+  {
+    slug: "side-nipple",
+    name: "Side Nipple",
+    ref: "REF-019",
+    shortDesc: "Chrome-plated side nipple with a threaded end and multi-step hose barb.",
+    description:
+      "A chrome-plated side nipple with a male threaded end, a hex body and a multi-step hose barb for a secure hose grip. Machined to sample with clean threads and a burr-free bore for vacuum and air line connections.",
+    image: img(
+      "side-nipple",
+      1,
+      "Chrome-plated side nipples with threaded ends and multi-step hose barbs",
+    ),
+    gallery: [
+      img(
+        "side-nipple",
+        1,
+        "Chrome-plated side nipples with threaded ends and multi-step hose barbs",
+      ),
+    ],
+    specs: standardSpecs(
+      "Steel or brass, chrome plated as per sample",
+      "Thread and barb size to sample or drawing",
+      "Chrome plated or natural finish on request",
+    ),
+    applications: [
+      "Vacuum and air hose connections",
+      "Railway brake hose assemblies",
+      "Pneumatic pipe fittings",
+    ],
+    materials: ["Steel", "Brass"],
+    moq: "Micro-batch and sample runs accepted",
+    leadTime: "Confirmed after drawing review",
+    featured: false,
+    tags: ["side nipple", "hose barb", "nipple", "vacuum", "railway"],
+  },
+  {
+    slug: "top-nipple",
+    name: "Top Nipple",
+    ref: "REF-020",
+    shortDesc:
+      "Chrome-plated top nipple with a long threaded body, hex shoulder and collar.",
+    description:
+      "A chrome-plated top nipple with a long threaded shank, hex shoulder and locating collar, used in vacuum and air brake pipe connections. Machined to sample with clean threads, a straight bore and flat seating faces.",
+    image: img(
+      "top-nipple",
+      1,
+      "Chrome-plated top nipples with long threaded bodies and hex shoulders",
+    ),
+    gallery: [
+      img(
+        "top-nipple",
+        1,
+        "Chrome-plated top nipples with long threaded bodies and hex shoulders",
+      ),
+    ],
+    specs: standardSpecs(
+      "Steel or brass, chrome plated as per sample",
+      "Thread and body length to sample or drawing",
+      "Chrome plated or natural finish on request",
+    ),
+    applications: [
+      "Vacuum brake valve connections",
+      "Railway air-brake pipework",
+      "Pneumatic fittings",
+    ],
+    materials: ["Steel", "Brass"],
+    moq: "Micro-batch and sample runs accepted",
+    leadTime: "Confirmed after drawing review",
+    featured: false,
+    tags: ["top nipple", "nipple", "vacuum", "railway", "threaded fitting"],
+  },
 ];
 
 export const featuredProducts = products.filter((product) => product.featured);
