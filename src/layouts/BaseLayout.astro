@@ -19,11 +19,25 @@ interface Props {
   title: string;
   description: string;
   image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  type?: string;
   noindex?: boolean;
   showCta?: boolean;
 }
 
-const { title, description, image, noindex = false, showCta = true } = Astro.props;
+const {
+  title,
+  description,
+  image,
+  imageAlt,
+  imageWidth,
+  imageHeight,
+  type,
+  noindex = false,
+  showCta = true,
+} = Astro.props;
 
 const siteUrl = Astro.site ?? new URL(site.url);
 const businessJsonLd = {
@@ -32,7 +46,7 @@ const businessJsonLd = {
   name: site.name,
   description: site.description,
   url: siteUrl.href,
-  image: new URL("/images/og/og.jpg", siteUrl).href,
+  image: new URL("/images/og/og-default.jpg", siteUrl).href,
   telephone: site.phones.map((phone) => phone.tel),
   email: site.email,
   address: {
@@ -59,7 +73,16 @@ const businessJsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    <Seo title={title} description={description} image={image} noindex={noindex} />
+    <Seo
+      title={title}
+      description={description}
+      image={image}
+      imageAlt={imageAlt}
+      imageWidth={imageWidth}
+      imageHeight={imageHeight}
+      type={type}
+      noindex={noindex}
+    />
     <script type="application/ld+json" set:html={JSON.stringify(businessJsonLd)} />
     <slot name="head" />
   </head>

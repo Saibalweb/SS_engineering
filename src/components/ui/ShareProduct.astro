@@ -1,0 +1,149 @@
+---
+import { Icon } from "astro-icon/components";
+import WhatsAppIcon from "./WhatsAppIcon.astro";
+
+interface Props {
+  url: string;
+  title: string;
+  text?: string;
+  label?: string;
+}
+
+const { url, title, text = title, label = "Share" } = Astro.props;
+
+const whatsappHref = `https://wa.me/?text=${encodeURIComponent(`${text}\n\n${url}`)}`;
+const emailHref = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(
+  `${text}\n\n${url}`,
+)}`;
+
+const itemClass =
+  "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-body-sm font-medium text-ink transition-colors hover:bg-surface-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue/30";
+---
+
+<div
+  class="relative w-full sm:w-auto"
+  data-share
+  data-share-url={url}
+  data-share-title={title}
+  data-share-text={text}
+>
+  <details class="w-full">
+    <summary
+      class="inline-flex min-h-11 w-full cursor-pointer list-none items-center justify-center gap-2 rounded-xl border border-line-strong bg-surface/80 px-5 font-heading font-semibold tracking-tight text-ink shadow-sm transition-all duration-200 hover:border-blue hover:bg-blue/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue/30 sm:w-auto [&::-webkit-details-marker]:hidden [&::marker]:hidden"
+      aria-label={`Share ${title}`}
+    >
+      <Icon name="lucide:share-2" class="size-4" />
+      {label}
+    </summary>
+
+    <div class="absolute left-0 right-0 z-50 mt-2 overflow-hidden rounded-xl border border-line bg-surface p-1.5 shadow-lifted sm:left-auto sm:right-0 sm:w-64">
+      <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class={itemClass}>
+        <WhatsAppIcon class="size-4 text-whatsapp" />
+        Share on WhatsApp
+      </a>
+      <button type="button" class={itemClass} data-share-copy>
+        <Icon name="lucide:link" class="size-4 text-ink-muted" />
+        <span data-copy-label>Copy link</span>
+      </button>
+      <a href={emailHref} class={itemClass}>
+        <Icon name="lucide:mail" class="size-4 text-ink-muted" />
+        Share by email
+      </a>
+    </div>
+  </details>
+
+  <p class="sr-only" role="status" aria-live="polite" data-share-status></p>
+</div>
+
+<script>
+  const shareRoots = Array.from(document.querySelectorAll<HTMLElement>("[data-share]"));
+
+  shareRoots.forEach((root) => {
+    const details = root.querySelector<HTMLDetailsElement>("details");
+    const summary = root.querySelector<HTMLElement>("summary");
+    const copyButton = root.querySelector<HTMLButtonElement>("[data-share-copy]");
+    const copyLabel = copyButton?.querySelector<HTMLElement>("[data-copy-label]");
+    const status = root.querySelector<HTMLElement>("[data-share-status]");
+    const url = root.dataset.shareUrl ?? window.location.href;
+    const title = root.dataset.shareTitle ?? document.title;
+    const text = root.dataset.shareText ?? "";
+
+    if (!details || !summary) return;
+
+    const close = (restoreFocus = false) => {
+      details.open = false;
+      if (restoreFocus) summary.focus();
+    };
+
+    summary.addEventListener("click", (event) => {
+      if (details.open) return;
+
+      if (
+        window.matchMedia("(pointer: coarse)").matches &&
+        typeof navigator.share === "function"
+      ) {
+        event.preventDefault();
+
+        navigator.share({ title, text, url }).catch((error: unknown) => {
+          if (error instanceof DOMException && error.name === "AbortError") return;
+          details.open = true;
+        });
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (details.open && !root.contains(event.target as Node)) close();
+    });
+
+    root.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && details.open) {
+        event.preventDefault();
+        close(true);
+      }
+    });
+
+    root.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
+      link.addEventListener("click", () => close());
+    });
+
+    copyButton?.addEventListener("click", async () => {
+      let copied = false;
+
+      try {
+        await navigator.clipboard.writeText(url);
+        copied = true;
+      } catch {
+        copied = false;
+      }
+
+      if (!copied) {
+        const textarea = document.createElement("textarea");
+        textarea.value = url;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        try {
+          copied = document.execCommand("copy");
+        } catch {
+          copied = false;
+        }
+
+        textarea.remove();
+      }
+
+      if (!copied) return;
+
+      if (copyLabel) copyLabel.textContent = "Link copied";
+      if (status) status.textContent = "Product link copied to clipboard.";
+
+      window.setTimeout(() => {
+        if (copyLabel) copyLabel.textContent = "Copy link";
+        if (status) status.textContent = "";
+        close(true);
+      }, 1600);
+    });
+  });
+</script>

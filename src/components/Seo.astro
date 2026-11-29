@@ -3,6 +3,10 @@ interface Props {
   title: string;
   description: string;
   image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageType?: string;
   noindex?: boolean;
   type?: string;
 }
@@ -10,7 +14,11 @@ interface Props {
 const {
   title,
   description,
-  image = "/images/og/og.jpg",
+  image = "/images/og/og-default.jpg",
+  imageAlt = title,
+  imageWidth = 1200,
+  imageHeight = 630,
+  imageType = "image/jpeg",
   noindex = false,
   type = "website",
 } = Astro.props;
@@ -32,9 +40,15 @@ const imageUrl = new URL(image, siteUrl).href;
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={imageUrl} />
+<meta property="og:image:secure_url" content={imageUrl} />
+<meta property="og:image:type" content={imageType} />
+<meta property="og:image:width" content={String(imageWidth)} />
+<meta property="og:image:height" content={String(imageHeight)} />
+<meta property="og:image:alt" content={imageAlt} />
 <meta property="og:locale" content="en_IN" />
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={imageAlt} />

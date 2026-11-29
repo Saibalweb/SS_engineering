@@ -5,6 +5,7 @@ import Breadcrumbs from "../../components/ui/Breadcrumbs.astro";
 import Button from "../../components/ui/Button.astro";
 import ProductCard from "../../components/ui/ProductCard.astro";
 import SpecTable from "../../components/SpecTable.astro";
+import ShareProduct from "../../components/ui/ShareProduct.astro";
 import WhatsAppIcon from "../../components/ui/WhatsAppIcon.astro";
 import { site, whatsappLink } from "../../data/site";
 import { products, relatedProducts, type Product } from "../../data/products";
@@ -24,6 +25,10 @@ const { product } = Astro.props;
 const related = relatedProducts(product);
 const siteUrl = (Astro.site ?? new URL(site.url)).href;
 
+const productUrl = new URL(`/products/${product.slug}/`, siteUrl).href;
+const ogImage = `/images/og/products/${product.slug}.jpg`;
+const shareTitle = `${product.name} (${product.ref}) — SS Engineering Works`;
+const shareText = `${product.name} (${product.ref}) — ${product.shortDesc}`;
 const inquiryMessage = `Hello SS Engineering Works, I am inquiring about Part ${product.ref} (${product.name}).`;
 
 const productJsonLd = {
@@ -31,7 +36,8 @@ const productJsonLd = {
   "@type": "Product",
   name: product.name,
   description: product.shortDesc,
-  image: new URL(product.image.src, siteUrl).href,
+  image: new URL(ogImage, siteUrl).href,
+  url: productUrl,
   sku: product.ref,
   category: "Spare Parts",
   brand: { "@type": "Brand", name: site.name },
@@ -58,16 +64,20 @@ const breadcrumbJsonLd = {
       "@type": "ListItem",
       position: 3,
       name: product.name,
-      item: new URL(`/products/${product.slug}`, siteUrl).href,
+      item: productUrl,
     },
   ],
 };
 ---
 
 <BaseLayout
-  title={`${product.name} (${product.ref}) — SS Engineering Works`}
+  title={shareTitle}
   description={`${product.shortDesc} Manufactured to customer drawings at SS Engineering Works, Howrah.`}
-  image={product.image.src}
+  image={ogImage}
+  imageAlt={`${product.name} (${product.ref}) — ${product.shortDesc}`}
+  imageWidth={1200}
+  imageHeight={630}
+  type="product"
 >
   <script
     type="application/ld+json"
@@ -142,11 +152,17 @@ const breadcrumbJsonLd = {
           {product.description}
         </p>
 
-        <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <Button href={whatsappLink(inquiryMessage)} variant="primary" external>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <Button
+            href={whatsappLink(inquiryMessage)}
+            variant="primary"
+            external
+            class="w-full sm:w-auto"
+          >
             <WhatsAppIcon class="size-5" />
             Enquire on WhatsApp
           </Button>
+          <ShareProduct url={productUrl} title={shareTitle} text={shareText} />
           <a
             href={`tel:${site.phones[0].tel}`}
             class="inline-flex items-center justify-center gap-2 rounded-xl px-2 py-2 text-body-md font-medium text-ink-muted transition-colors hover:text-ink sm:px-3"
