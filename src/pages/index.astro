@@ -37,12 +37,17 @@ import { featuredProducts } from "../data/products";
         </p>
 
         <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <Button href="/products" variant="secondary" size="lg">
+          <Button href="/products" variant="primary" size="lg">
             Explore catalogue
             <Icon name="lucide:arrow-right" class="size-4" />
           </Button>
-          <Button href={whatsappLink(quoteMessage)} variant="outline" size="lg" external>
-            <WhatsAppIcon class="size-5" />
+          <Button
+            href={whatsappLink(quoteMessage)}
+            variant="secondary"
+            size="lg"
+            external
+          >
+            <WhatsAppIcon class="size-5 text-whatsapp" />
             Chat on WhatsApp
           </Button>
         </div>

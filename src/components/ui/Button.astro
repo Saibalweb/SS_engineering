@@ -1,7 +1,7 @@
 ---
 interface Props {
   href?: string;
-  variant?: "primary" | "secondary" | "outline" | "whatsapp" | "ghost";
+  variant?: "primary" | "secondary" | "outline" | "ghost";
   size?: "md" | "lg";
   external?: boolean;
   type?: "button" | "submit";
@@ -24,8 +24,6 @@ const variants = {
   secondary: "bg-navy text-on-primary shadow-sm hover:bg-navy-deep active:translate-y-px",
   outline:
     "border border-line-strong bg-surface/80 text-ink shadow-sm hover:border-blue hover:bg-blue/5",
-  whatsapp:
-    "bg-whatsapp text-on-primary shadow-sm hover:bg-whatsapp-deep active:translate-y-px",
   ghost: "text-ink hover:text-blue",
 };
 

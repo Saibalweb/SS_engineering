@@ -22,21 +22,16 @@ import { quoteMessage, whatsappLink } from "../data/site";
     </p>
 
     <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-      <Button href="/products" variant="secondary">
+      <Button href="/products" variant="primary">
         Browse products
       </Button>
       <Button href="/" variant="outline">
         Back to home
       </Button>
-      <a
-        href={whatsappLink(quoteMessage)}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-body-sm font-medium text-ink-muted transition-colors hover:text-ink"
-      >
-        <WhatsAppIcon class="size-4" />
+      <Button href={whatsappLink(quoteMessage)} variant="secondary" external>
+        <WhatsAppIcon class="size-4 text-whatsapp" />
         Chat on WhatsApp
-      </a>
+      </Button>
     </div>
   </section>
 </BaseLayout>
