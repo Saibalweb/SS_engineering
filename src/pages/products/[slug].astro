@@ -97,17 +97,35 @@ const breadcrumbJsonLd = {
     <div class="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-14">
       <div class="lg:col-span-6">
         <div class="relative aspect-[4/3] overflow-hidden rounded-card border border-line bg-surface shadow-resting">
-          <img
-            id="product-image"
-            src={product.image.src}
-            alt={product.image.alt}
-            width="512"
-            height="279"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-            class="h-full w-full object-cover transition-opacity duration-200"
-          />
+          <div
+            data-gallery-track
+            tabindex={product.gallery.length > 1 ? "0" : undefined}
+            role="group"
+            aria-roledescription="carousel"
+            aria-label={`${product.name} images`}
+            class="no-scrollbar flex h-full w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain"
+          >
+            {product.gallery.map((image, index) => (
+              <div
+                data-slide
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${index + 1} of ${product.gallery.length}`}
+                class="h-full w-full shrink-0 snap-center snap-always"
+              >
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  width="512"
+                  height="279"
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchpriority={index === 0 ? "high" : undefined}
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+            ))}
+         </div>
         </div>
 
         {product.gallery.length > 1 && (
@@ -116,8 +134,7 @@ const breadcrumbJsonLd = {
               <button
                 type="button"
                 data-thumb
-                data-src={image.src}
-                data-alt={image.alt}
+                data-index={index}
                 aria-pressed={index === 0 ? "true" : "false"}
                 aria-label={`View image ${index + 1} of ${product.name}`}
                 class:list={[
@@ -138,6 +155,8 @@ const breadcrumbJsonLd = {
             ))}
           </div>
         )}
+
+        <p class="sr-only" data-gallery-status aria-live="polite" aria-atomic="true"></p>
       </div>
 
       <div class="lg:col-span-6">
@@ -209,30 +228,95 @@ const breadcrumbJsonLd = {
 </BaseLayout>
 
 <script>
-  const stage = document.getElementById("product-image") as HTMLImageElement | null;
+  const track = document.querySelector<HTMLElement>("[data-gallery-track]");
+  const slides = Array.from(document.querySelectorAll<HTMLElement>("[data-slide]"));
   const thumbs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-thumb]"));
+  const status = document.querySelector<HTMLElement>("[data-gallery-status]");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  thumbs.forEach((thumb) => {
-    thumb.addEventListener("click", () => {
-      const src = thumb.dataset.src;
-      const alt = thumb.dataset.alt;
-      if (!stage || !src) return;
+  if (track && slides.length > 1) {
+    let activeIndex = 0;
+    let scrollTimer: number | undefined;
 
-      stage.classList.add("opacity-40");
-      window.setTimeout(() => {
-        stage.src = src;
-        if (alt) stage.alt = alt;
-        stage.classList.remove("opacity-40");
-      }, 120);
+    const syncThumbs = () => {
+      thumbs.forEach((thumb, index) => {
+        const isActive = index === activeIndex;
+        thumb.setAttribute("aria-pressed", String(isActive));
+        thumb.classList.toggle("ring-2", isActive);
+        thumb.classList.toggle("ring-blue", isActive);
+        thumb.classList.toggle("opacity-100", isActive);
+        thumb.classList.toggle("opacity-70", !isActive);
+      });
+    };
 
-      thumbs.forEach((item) => {
-        const isActive = item === thumb;
-        item.setAttribute("aria-pressed", String(isActive));
-        item.classList.toggle("ring-2", isActive);
-        item.classList.toggle("ring-blue", isActive);
-        item.classList.toggle("opacity-100", isActive);
-        item.classList.toggle("opacity-70", !isActive);
+    const setActive = (index: number) => {
+      if (index === activeIndex) return;
+      activeIndex = index;
+      syncThumbs();
+      if (status) status.textContent = `Image ${index + 1} of ${slides.length}`;
+    };
+
+    const nearestIndex = () => {
+      let nearest = 0;
+      let smallestDistance = Number.POSITIVE_INFINITY;
+      slides.forEach((slide, index) => {
+        const distance = Math.abs(slide.offsetLeft - track.scrollLeft);
+        if (distance < smallestDistance) {
+          smallestDistance = distance;
+          nearest = index;
+        }
+      });
+      return nearest;
+    };
+
+    const scrollToIndex = (index: number, smooth = true) => {
+      track.scrollTo({
+        left: slides[index]?.offsetLeft ?? 0,
+        behavior: smooth && !reducedMotion.matches ? "smooth" : "auto",
+      });
+    };
+
+    track.addEventListener("scroll", () => {
+      window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => setActive(nearestIndex()), 100);
+    });
+
+    thumbs.forEach((thumb) => {
+      thumb.addEventListener("click", () => {
+        scrollToIndex(Number(thumb.dataset.index ?? 0));
       });
     });
-  });
+
+    track.addEventListener("keydown", (event) => {
+      let nextIndex = activeIndex;
+
+      switch (event.key) {
+        case "ArrowLeft":
+          nextIndex = Math.max(activeIndex - 1, 0);
+          break;
+        case "ArrowRight":
+          nextIndex = Math.min(activeIndex + 1, slides.length - 1);
+          break;
+        case "Home":
+          nextIndex = 0;
+          break;
+        case "End":
+          nextIndex = slides.length - 1;
+          break;
+        default:
+          return;
+      }
+
+      event.preventDefault();
+      scrollToIndex(nextIndex);
+    });
+
+    let resizeTimer: number | undefined;
+    window.addEventListener("resize", () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => scrollToIndex(activeIndex, false), 150);
+    });
+
+    syncThumbs();
+  }
 </script>
