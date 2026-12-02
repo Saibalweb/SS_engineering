@@ -1,4 +1,6 @@
 ---
+import { site } from "../data/site";
+
 interface Props {
   title: string;
   description: string;
@@ -23,7 +25,7 @@ const {
   type = "website",
 } = Astro.props;
 
-const siteUrl = Astro.site ?? new URL("https://ssengineeringworks.pages.dev");
+const siteUrl = Astro.site ?? new URL(site.url);
 const canonical = new URL(Astro.url.pathname, siteUrl).href;
 const imageUrl = new URL(image, siteUrl).href;
 ---

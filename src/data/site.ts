@@ -1,3 +1,5 @@
+const siteUrl = import.meta.env.PUBLIC_SITE_URL ?? "https://ssengineeringworks.pages.dev";
+
 export const site = {
   name: "SS Engineering Works",
   shortName: "SS",
@@ -22,7 +24,7 @@ export const site = {
   },
   mapUrl:
     "https://www.google.com/maps/search/?api=1&query=Sadatpur+Bargachia+Howrah+West+Bengal+711404",
-  url: "https://ssengineeringworks.pages.dev",
+  url: siteUrl,
 } as const;
 
 export const whatsappLink = (message?: string) => {
