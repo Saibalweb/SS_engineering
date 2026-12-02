@@ -1,4 +1,4 @@
-const siteUrl = import.meta.env.PUBLIC_SITE_URL ?? "https://ssengineeringworks.pages.dev";
+const siteUrl = import.meta.env.PUBLIC_SITE_URL ?? "https://ss-engineering.pages.dev";
 
 export const site = {
   name: "SS Engineering Works",

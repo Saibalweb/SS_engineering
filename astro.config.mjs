@@ -10,7 +10,7 @@ const { PUBLIC_SITE_URL } = loadEnv(
   "PUBLIC_",
 );
 
-const siteUrl = PUBLIC_SITE_URL || "https://ssengineeringworks.pages.dev";
+const siteUrl = PUBLIC_SITE_URL || "https://ss-engineering.pages.dev";
 
 export default defineConfig({
   site: siteUrl,
