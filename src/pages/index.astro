@@ -6,13 +6,13 @@ import SectionHeading from "../components/ui/SectionHeading.astro";
 import CategoryCard from "../components/ui/CategoryCard.astro";
 import ProductCard from "../components/ui/ProductCard.astro";
 import WhatsAppIcon from "../components/ui/WhatsAppIcon.astro";
-import { categories, quoteMessage, whatsappLink } from "../data/site";
+import { categories, quoteMessage, site, whatsappLink } from "../data/site";
 import { featuredProducts } from "../data/products";
 ---
 
 <BaseLayout
-  title="SS Engineering Works — Precision Parts Manufacturer in Howrah"
-  description="Manufacturer of electrical, mechanical, surgical and rail spare parts. Small-batch precision machining and custom fabrication built to drawing in Howrah, West Bengal."
+  title={`${site.name} — Precision Parts Manufacturer in ${site.address.city}`}
+  description={`${site.tagline}. Small-batch precision machining and custom fabrication built to drawing in ${site.address.city}, ${site.address.region}.`}
 >
   <section class="relative overflow-hidden">
     <div
@@ -26,14 +26,16 @@ import { featuredProducts } from "../data/products";
 
     <div class="container-site relative grid gap-12 py-16 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-16 lg:py-28">
       <div class="lg:col-span-8">
-        <p class="eyebrow">Precision parts manufacturer · Howrah, West Bengal</p>
+        <p class="eyebrow">
+          Precision parts manufacturer · {site.address.city}, {site.address.region}
+        </p>
         <h1 class="mt-5 font-heading text-display text-ink">
           Precision components for electrical, mechanical, surgical &amp; rail
           applications
         </h1>
         <p class="mt-6 max-w-xl text-body-lg leading-relaxed text-ink-muted">
           Small-batch precision machining and custom fabrication crafted directly in our
-          Howrah workshop.
+          {site.address.city} workshop.
         </p>
 
         <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">

@@ -1,15 +1,47 @@
 const siteUrl = import.meta.env.PUBLIC_SITE_URL ?? "https://ss-engineering.pages.dev";
 
-export const site = {
-  name: "SS Engineering Works",
-  shortName: "SS",
-  tagline: "Manufacturer of Electrical, Mechanical, Surgical & Rail Spare Parts",
+const requestedDataMode = (
+  import.meta.env.PUBLIC_DATA_MODE ?? "production"
+).toLowerCase();
+export const isPreviewMode =
+  requestedDataMode === "preview" || requestedDataMode === "demo";
+
+interface SiteAddress {
+  line1: string;
+  line2: string;
+  full: string;
+  facility: string;
+  city: string;
+  locality: string;
+  region: string;
+  postalCode: string;
+  country: string;
+}
+
+interface SiteDetails {
+  description: string;
+  address: SiteAddress;
+  gstin: string;
+  phones: { display: string; tel: string }[];
+  email: string;
+  hours: string;
+  whatsapp: { number: string; display: string };
+  mapUrl: string;
+}
+
+const clientDetails: SiteDetails = {
   description:
     "Small-batch precision machining and custom fabrication of electrical, mechanical, surgical and rail spare parts, built to drawing from our Howrah workshop.",
   address: {
     line1: "Vill-Sadatpur, PO-Bargachia",
     line2: "Dist-Howrah, West Bengal - 711404",
     full: "Vill-Sadatpur, PO-Bargachia, Dist-Howrah, West Bengal - 711404",
+    facility: "Sadatpur",
+    city: "Howrah",
+    locality: "Bargachia",
+    region: "West Bengal",
+    postalCode: "711404",
+    country: "IN",
   },
   gstin: "19CMSPP2682M1ZZ",
   phones: [
@@ -24,6 +56,43 @@ export const site = {
   },
   mapUrl:
     "https://www.google.com/maps/search/?api=1&query=Sadatpur+Bargachia+Howrah+West+Bengal+711404",
+};
+
+const previewDetails: SiteDetails = {
+  description:
+    "Demo profile for preview builds. Small-batch precision machining and custom fabrication of electrical, mechanical, surgical and rail spare parts.",
+  address: {
+    line1: "Plot 12, Demo Industrial Estate",
+    line2: "Demo City, Demo State - 000000",
+    full: "Plot 12, Demo Industrial Estate, Demo City, Demo State - 000000",
+    facility: "Demo Works",
+    city: "Demo City",
+    locality: "Demo City",
+    region: "Demo State",
+    postalCode: "000000",
+    country: "IN",
+  },
+  gstin: "22AAAAA0000A1Z5",
+  phones: [
+    { display: "+91 90000 00001", tel: "+919000000001" },
+    { display: "+91 90000 00002", tel: "+919000000002" },
+  ],
+  email: "demo@example.com",
+  hours: "Monday – Friday · 9:00 AM – 5:00 PM IST",
+  whatsapp: {
+    number: "919000000001",
+    display: "+91 90000 00001",
+  },
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=Demo+Industrial+Estate",
+};
+
+const details = isPreviewMode ? previewDetails : clientDetails;
+
+export const site = {
+  name: "SS Engineering Works",
+  shortName: "SS",
+  tagline: "Manufacturer of Electrical, Mechanical, Surgical & Rail Spare Parts",
+  ...details,
   url: siteUrl,
 } as const;
 

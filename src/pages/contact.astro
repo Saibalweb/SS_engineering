@@ -3,19 +3,19 @@ import { Icon } from "astro-icon/components";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/ui/Button.astro";
 import WhatsAppIcon from "../components/ui/WhatsAppIcon.astro";
-import { quoteMessage, site, whatsappLink } from "../data/site";
+import { isPreviewMode, quoteMessage, site, whatsappLink } from "../data/site";
 ---
 
 <BaseLayout
-  title="Contact — SS Engineering Works"
-  description="Contact SS Engineering Works in Howrah, West Bengal. Send a drawing on WhatsApp, call the workshop, or visit the Sadatpur facility."
+  title={`Contact — ${site.name}`}
+  description={`Contact ${site.name} in ${site.address.city}, ${site.address.region}. Send a drawing on WhatsApp, call the workshop, or visit the ${site.address.facility} facility.`}
   showCta={false}
 >
   <section class="container-site pb-16 pt-10 md:pb-24 md:pt-16">
     <header class="max-w-3xl">
       <p class="eyebrow">Contact</p>
       <h1 class="mt-5 font-heading text-headline-xl text-ink">
-        Direct communication with our Howrah workshop
+        Direct communication with our {site.address.city} workshop
       </h1>
       <p class="mt-4 max-w-2xl text-body-lg leading-relaxed text-ink-muted">
         Reach our machining desk directly for technical drawing reviews and component
@@ -75,38 +75,61 @@ import { quoteMessage, site, whatsappLink } from "../data/site";
           </div>
         </dl>
 
-        <a
-          href={site.mapUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group mt-8 block overflow-hidden rounded-card border border-line bg-surface-low shadow-resting"
-          aria-label="Open the workshop location in Google Maps"
-        >
-          <div class="relative h-52 w-full overflow-hidden sm:h-60">
-            <img
-              src="/images/contact/map.jpg"
-              alt="Map showing the SS Engineering Works location near Sadatpur, Howrah"
-              width="512"
-              height="279"
-              loading="lazy"
-              decoding="async"
-              class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div class="absolute inset-0 bg-navy/15"></div>
-            <div class="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-xl bg-surface/95 px-4 py-3 shadow-resting backdrop-blur">
-              <span class="flex items-center gap-2">
-                <Icon name="lucide:map-pin" class="size-4 text-blue-strong" />
-                <span class="font-heading text-body-sm font-semibold text-ink">
-                  Workshop facility · Sadatpur, Howrah
+        {isPreviewMode ? (
+          <div class="mt-8 overflow-hidden rounded-card border border-line bg-surface-low shadow-resting">
+            <div class="blueprint-grid relative flex h-52 w-full items-center justify-center overflow-hidden px-6 sm:h-60">
+              <div class="relative flex flex-col items-center gap-3 rounded-2xl border border-line bg-surface/95 px-6 py-5 text-center shadow-resting backdrop-blur">
+                <span class="flex size-10 items-center justify-center rounded-full bg-surface-container text-blue-strong">
+                  <Icon name="lucide:map-pin" class="size-5" />
                 </span>
-              </span>
-              <Icon
-                name="lucide:arrow-up-right"
-                class="size-4 flex-shrink-0 text-ink-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
+                <div>
+                  <p class="font-heading text-body-sm font-semibold text-ink">
+                    {site.address.line1}
+                  </p>
+                  <p class="mt-0.5 font-mono text-tech-sm text-ink-muted">
+                    {site.address.line2}
+                  </p>
+                </div>
+                <span class="rounded-full border border-line px-3 py-1 font-mono text-label uppercase text-outline">
+                  Preview location
+                </span>
+              </div>
             </div>
           </div>
-        </a>
+        ) : (
+          <a
+            href={site.mapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group mt-8 block overflow-hidden rounded-card border border-line bg-surface-low shadow-resting"
+            aria-label="Open the workshop location in Google Maps"
+          >
+            <div class="relative h-52 w-full overflow-hidden sm:h-60">
+              <img
+                src="/images/contact/map.jpg"
+                alt={`Map showing the ${site.name} location near ${site.address.facility}, ${site.address.city}`}
+                width="512"
+                height="279"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-navy/15"></div>
+              <div class="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-xl bg-surface/95 px-4 py-3 shadow-resting backdrop-blur">
+                <span class="flex items-center gap-2">
+                  <Icon name="lucide:map-pin" class="size-4 text-blue-strong" />
+                  <span class="font-heading text-body-sm font-semibold text-ink">
+                    Workshop facility · {site.address.facility}, {site.address.city}
+                  </span>
+                </span>
+                <Icon
+                  name="lucide:arrow-up-right"
+                  class="size-4 flex-shrink-0 text-ink-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </div>
+            </div>
+          </a>
+        )}
       </section>
 
       <section class="lg:col-span-6">

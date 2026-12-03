@@ -101,10 +101,23 @@ public/images/         # Product, hero, workshop and social preview images
 scripts/generate-og.mjs # Product social preview image generator
 ```
 
+## Data modes
+
+Company contact details switch with `PUBLIC_DATA_MODE` at build time (see `.env.example`):
+
+```bash
+# Client's real details
+PUBLIC_DATA_MODE=production
+
+# Placeholder contact details for public previews/demos
+PUBLIC_DATA_MODE=preview
+```
+
+`demo` is accepted as an alias for `preview`. The company name, tagline, product catalogue and product images stay the same in both modes. In preview mode, address, GSTIN, phones, email, hours, WhatsApp number and the contact map are replaced with placeholders.
 
 ## Updating content
 
-- **Company details:** edit `src/data/site.ts` for address, GSTIN, phones, email, hours, navigation, sectors and machines.
+- **Company details:** edit the client and preview profiles in `src/data/site.ts`, plus navigation, sectors, machines and values.
 - **Products:** edit `src/data/products.ts` and add images under `public/images/products/<slug>/`.
 - **Social previews:** run `npm run og:generate` after product changes.
 - **Validation:** run `npm run check` and `npm run lint` before publishing.

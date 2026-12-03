@@ -4,14 +4,15 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../components/ui/Breadcrumbs.astro";
 import ProductCard from "../../components/ui/ProductCard.astro";
 import { products } from "../../data/products";
+import { site } from "../../data/site";
 
 const requested = Astro.url.searchParams.get("filter");
 const initialFilter = requested === "featured" ? "featured" : "all";
 ---
 
 <BaseLayout
-  title="Products — SS Engineering Works"
-  description="Browse electrical, mechanical, surgical and rail spare parts manufactured to customer drawings at SS Engineering Works, Howrah."
+  title={`Products — ${site.name}`}
+  description={`Browse electrical, mechanical, surgical and rail spare parts manufactured to customer drawings at ${site.name}, ${site.address.city}.`}
 >
   <section class="w-full pt-8 md:pt-12">
     <div class="container-site">

@@ -52,10 +52,10 @@ const businessJsonLd = {
   address: {
     "@type": "PostalAddress",
     streetAddress: site.address.line1,
-    addressLocality: "Bargachia",
-    addressRegion: "West Bengal",
-    postalCode: "711404",
-    addressCountry: "IN",
+    addressLocality: site.address.locality,
+    addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
   },
   identifier: {
     "@type": "PropertyValue",

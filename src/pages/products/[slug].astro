@@ -72,7 +72,7 @@ const breadcrumbJsonLd = {
 
 <BaseLayout
   title={shareTitle}
-  description={`${product.shortDesc} Manufactured to customer drawings at SS Engineering Works, Howrah.`}
+  description={`${product.shortDesc} Manufactured to customer drawings at ${site.name}, ${site.address.city}.`}
   image={ogImage}
   imageAlt={`${product.name} (${product.ref}) — ${product.shortDesc}`}
   imageWidth={1200}
@@ -125,7 +125,7 @@ const breadcrumbJsonLd = {
                 />
               </div>
             ))}
-         </div>
+          </div>
         </div>
 
         {product.gallery.length > 1 && (
