@@ -3,9 +3,9 @@
 > **Client project:** A production website and digital product catalogue for **SS Engineering Works**, a precision parts manufacturer in Howrah, West Bengal. Built around the client's real products, B2B buyers and WhatsApp-led sales workflow — not a demo template.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/Saibalweb/SS_engineering/master/public/preview/ssengineering_preview_image.png">
+  <a href="https://raw.githubusercontent.com/Saibalweb/SS_engineering/master/docs/preview/ssengineering_preview_image.png">
     <img
-      src="https://raw.githubusercontent.com/Saibalweb/SS_engineering/master/public/preview/ssengineering_preview_image.png"
+      src="https://raw.githubusercontent.com/Saibalweb/SS_engineering/master/docs/preview/ssengineering_preview_image.png"
       alt="SS Engineering Works website homepage preview"
       width="900"
     />
@@ -52,9 +52,9 @@ SS Engineering Works manufactures electrical, mechanical, surgical and rail spar
 ## Preview walkthrough
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/Saibalweb/SS_engineering/master/public/preview/ssengineering_preview_video.gif">
+  <a href="https://raw.githubusercontent.com/Saibalweb/SS_engineering/master/docs/preview/ssengineering_preview_video.gif">
     <img
-      src="https://raw.githubusercontent.com/Saibalweb/SS_engineering/master/public/preview/ssengineering_preview_video.gif"
+      src="https://raw.githubusercontent.com/Saibalweb/SS_engineering/master/docs/preview/ssengineering_preview_video.gif"
       alt="Animated walkthrough of the SS Engineering Works website"
       width="900"
     />
@@ -98,6 +98,7 @@ src/
     └── global.css     # Colours, typography, spacing and design tokens
 
 public/images/         # Product, hero, workshop and social preview images
+docs/preview/          # README preview image and walkthrough GIF (not deployed)
 scripts/generate-og.mjs # Product social preview image generator
 ```
 
